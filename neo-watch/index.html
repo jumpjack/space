@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEO Watch – Candidate Monitor</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0b1220;color:#e5edf8}
+body{max-width:1100px;margin:0 auto;padding:24px}
+h1{margin-bottom:4px}small,.muted{color:#9aabc2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.card,article{background:#121e31;border:1px solid #293a52;border-radius:12px;padding:16px}
+.value{font-size:2rem;font-weight:700}
+article{margin:12px 0;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#57421b;color:#ffdc91;font-size:.8rem}
+a{color:#8fc7ff}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9dc}
+</style>
+</head>
+<body>
+<h1>NEO Watch</h1>
+<div class="muted">Monitor automatico di residui mobili in immagini astronomiche pubbliche ZTF.</div>
+<p class="muted">Questo strumento genera candidati da verificare: non certifica nuovi asteroidi e non fornisce allerte d'impatto.</p>
+<div id="status" class="card">Caricamento ultimo rapporto…</div>
+<div class="cards" id="stats"></div>
+<h2>Candidati da verificare</h2>
+<div id="candidates"></div>
+<h2>Copertura e limiti</h2>
+<pre id="coverage"></pre>
+<script>
+(async function(){
+ const status=document.getElementById('status');
+ try{
+  const response=await fetch('./reports/latest.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok) throw new Error('Rapporto non ancora pubblicato ('+response.status+')');
+  const r=await response.json();
+  status.textContent='Ultimo aggiornamento: '+r.generated_utc+' · versione '+r.scanner_version;
+  const s=r.statistics||{};
+  const items=[
+   ['Immagini analizzate',s.images_downloaded_and_processed||0],
+   ['Residui rilevati',s.residual_detections||0],
+   ['Coppie candidate',s.moving_pair_candidates||0],
+   ['Errori',s.processing_errors||0]
+  ];
+  document.getElementById('stats').innerHTML=items.map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
+  const box=document.getElementById('candidates');
+  if(!(r.candidates||[]).length){box.innerHTML='<div class="card">Nessuna coppia candidata in questo campione. Non equivale a dimostrare che non esistano oggetti sconosciuti.</div>';}
+  else box.innerHTML=r.candidates.map((c,i)=>'<article><span class="tag">Da verificare · #'+(i+1)+'</span><p><b>Separazione:</b> '+c.separation_arcsec+' arcsec · <b>Intervallo:</b> '+c.elapsed_minutes+' min · <b>Velocità apparente:</b> '+c.apparent_rate_arcsec_per_hour+' arcsec/h</p><p><b>Prima posizione:</b> '+c.first.ra.toFixed(6)+', '+c.first.dec.toFixed(6)+' · JD '+c.first.jd+'</p><p><b>Seconda posizione:</b> '+c.second.ra.toFixed(6)+', '+c.second.dec.toFixed(6)+' · JD '+c.second.jd+'</p><p><a href="'+c.first.image+'" target="_blank" rel="noopener">Prima immagine FITS</a> · <a href="'+c.second.image+'" target="_blank" rel="noopener">Seconda immagine FITS</a></p><p class="muted">'+c.warning+'</p></article>').join('');
+  document.getElementById('coverage').textContent=JSON.stringify({coverage:r.coverage,scientific_caveat:r.scientific_caveat,errors:r.errors},null,2);
+ }catch(e){status.textContent=e.message;document.getElementById('stats').innerHTML='';}
+})();
+</script>
+</body>
+</html>
