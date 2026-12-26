@@ -1,0 +1,14 @@
+{
+  "generated_utc": null,
+  "scanner_version": "0.1.0",
+  "source": "NASA/IPAC IRSA public ZTF difference-image archive",
+  "statistics": {
+    "image_metadata_rows_selected": 0,
+    "images_downloaded_and_processed": 0,
+    "residual_detections": 0,
+    "moving_pair_candidates": 0,
+    "processing_errors": 0
+  },
+  "candidates": [],
+  "scientific_caveat": "Initial placeholder. The first successful scheduled run will replace this file. Candidates are unverified and are not impact warnings."
+}
