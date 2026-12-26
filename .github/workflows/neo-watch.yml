@@ -2,13 +2,13 @@ name: NEO Watch
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       tiles_per_run:
         description: "Sky tiles to sample (1-24)"
         required: false
-        default: "12"
+        default: "8"
       images_per_tile:
         description: "Images per tile (1-8)"
         required: false
@@ -43,7 +43,7 @@ jobs:
 
       - name: Run archive scan
         env:
-          NEOWATCH_TILES_PER_RUN: ${{ github.event.inputs.tiles_per_run || '12' }}
+          NEOWATCH_TILES_PER_RUN: ${{ github.event.inputs.tiles_per_run || '8' }}
           NEOWATCH_IMAGES_PER_TILE: ${{ github.event.inputs.images_per_tile || '4' }}
           NEOWATCH_LOOKBACK_DAYS: "180"
         run: python neo-watch/neo_watch.py
