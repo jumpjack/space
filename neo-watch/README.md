@@ -4,7 +4,7 @@ A scheduled, open-data image-screening prototype for moving-source candidates in
 
 ## What it does
 
-- Runs on GitHub Actions on a daily schedule (and manually via **Actions → NEO Watch → Run workflow**).
+- Runs on GitHub Actions every six hours (and manually via **Actions → NEO Watch → Run workflow**).
 - Rotates through a deterministic set of sky tiles, querying the public NASA/IPAC IRSA ZTF image API.
 - Retrieves a small, bounded sample of public ZTF science difference images.
 - Detects statistically significant positive/negative residuals in FITS images.
@@ -15,7 +15,7 @@ A scheduled, open-data image-screening prototype for moving-source candidates in
 
 This is **candidate triage**, not an asteroid discovery or impact-warning system.
 
-- It does not continuously observe the sky and does not cover the whole sky in one run. Tiles rotate over successive daily runs; weather, survey footprint, daylight, and public-data release delays limit coverage.
+- It does not continuously observe the sky and does not cover the whole sky in one run. Tiles rotate every six-hour run; weather, survey footprint, daylight, and public-data release delays limit coverage.
 - ZTF's public archive is not a real-time feed. The scanner only sees images that IRSA has made publicly accessible.
 - A residual in a difference image can be an artifact, cosmic ray, variable star, subtraction defect, or known solar-system object.
 - Candidate pairs are not yet orbit determinations and are **not automatically confirmed as uncatalogued objects**. They require independent image review, astrometric validation, and cross-checking with MPC/NEOCP and other ephemeris services before any scientific claim.
