@@ -202,13 +202,14 @@ def pair_candidates(detections: list[Detection]) -> list[dict[str, Any]]:
 
 def main() -> int:
     now = datetime.now(timezone.utc)
-    day_number = int(now.strftime("%j")) + now.year * 366
-    tiles_per_run = env_int("NEOWATCH_TILES_PER_RUN", 12, 1, 24)
+    # A new deterministic sky segment is selected every six-hour slot.
+    slot_number = int(now.timestamp() // (6 * 60 * 60))
+    tiles_per_run = env_int("NEOWATCH_TILES_PER_RUN", 8, 1, 24)
     images_per_tile = env_int("NEOWATCH_IMAGES_PER_TILE", 4, 1, 8)
     lookback_days = env_int("NEOWATCH_LOOKBACK_DAYS", 180, 7, 365)
     min_jd = float(Time(now).jd) - lookback_days
 
-    tiles = make_tiles(day_number, tiles_per_run)
+    tiles = make_tiles(slot_number, tiles_per_run)
     detections: list[Detection] = []
     exposures_seen = 0
     images_downloaded = 0
