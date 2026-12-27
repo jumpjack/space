@@ -45,7 +45,7 @@ jobs:
         env:
           NEOWATCH_TILES_PER_RUN: ${{ github.event.inputs.tiles_per_run || '8' }}
           NEOWATCH_IMAGES_PER_TILE: ${{ github.event.inputs.images_per_tile || '4' }}
-          NEOWATCH_LOOKBACK_DAYS: "180"
+          NEOWATCH_LOOKBACK_DAYS: "1200"
         run: python neo-watch/neo_watch.py
 
       - name: Publish latest report
