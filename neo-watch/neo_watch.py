@@ -70,7 +70,6 @@ def query_images(ra: float, dec: float, min_jd: float) -> pd.DataFrame:
         "POS": f"{ra:.3f},{dec:.3f}",
         "SIZE": "1.5",
         "WHERE": f"obsjd > {min_jd:.5f}",
-        "COLUMNS": "filefracday,paddedfield,filtercode,paddedccdid,qid,obsjd,obsdate,seeing,limmag,field,ccdid",
         "CT": "csv",
     }
     response = SESSION.get(BASE, params=params, timeout=TIMEOUT)
@@ -78,16 +77,18 @@ def query_images(ra: float, dec: float, min_jd: float) -> pd.DataFrame:
     text = response.text.strip()
     if not text or text.startswith("<"):
         return pd.DataFrame()
+    # IRSA CSV responses can include comment/metadata lines; let pandas
+    # skip those, but retain the full archive metadata schema.
     try:
-        frame = pd.read_csv(io.StringIO(text), comment="#")
-    except Exception:
-        return pd.DataFrame()
+        frame = pd.read_csv(io.StringIO(text), comment="#", skipinitialspace=True)
+    except Exception as exc:
+        raise RuntimeError(f"Could not parse IRSA CSV response: {exc}; body={text[:300]!r}") from exc
     if frame.empty:
         return frame
     frame.columns = [str(c).strip().lower() for c in frame.columns]
     required = {"filefracday", "paddedfield", "filtercode", "paddedccdid", "qid", "obsjd"}
     if not required.issubset(frame.columns):
-        return pd.DataFrame()
+        raise RuntimeError(f"IRSA response missing required columns {sorted(required - set(frame.columns))}; received {list(frame.columns)}")
     frame["obsjd"] = pd.to_numeric(frame["obsjd"], errors="coerce")
     frame = frame.dropna(subset=["obsjd"]).sort_values("obsjd", ascending=False)
     return frame
@@ -206,7 +207,9 @@ def main() -> int:
     slot_number = int(now.timestamp() // (6 * 60 * 60))
     tiles_per_run = env_int("NEOWATCH_TILES_PER_RUN", 8, 1, 24)
     images_per_tile = env_int("NEOWATCH_IMAGES_PER_TILE", 4, 1, 8)
-    lookback_days = env_int("NEOWATCH_LOOKBACK_DAYS", 180, 7, 365)
+    # Public ZTF releases lag observations; a six-month window can be entirely
+    # proprietary and therefore legitimately return no public images.
+    lookback_days = env_int("NEOWATCH_LOOKBACK_DAYS", 1200, 30, 2500)
     min_jd = float(Time(now).jd) - lookback_days
 
     tiles = make_tiles(slot_number, tiles_per_run)
@@ -214,10 +217,12 @@ def main() -> int:
     exposures_seen = 0
     images_downloaded = 0
     errors: list[str] = []
+    tile_results: list[dict[str, Any]] = []
 
     for tile_index, (ra, dec) in enumerate(tiles, start=1):
         try:
             rows = query_images(ra, dec, min_jd)
+            tile_results.append({"ra_deg": ra, "dec_deg": dec, "metadata_rows": int(len(rows))})
             if rows.empty:
                 continue
             # Bound traffic; prioritize temporally distinct observations.
@@ -249,7 +254,9 @@ def main() -> int:
             "lookback_days": lookback_days,
             "note": "Rotating sparse sample only; not full-sky or continuous real-time surveillance.",
         },
+        "tile_query_results": tile_results,
         "statistics": {
+            "image_metadata_rows_returned": int(sum(x["metadata_rows"] for x in tile_results)),
             "image_metadata_rows_selected": exposures_seen,
             "images_downloaded_and_processed": images_downloaded,
             "residual_detections": len(detections),
@@ -258,6 +265,11 @@ def main() -> int:
         },
         "candidates": candidates,
         "errors": errors[:50],
+        "diagnostic": (
+            "No public image metadata returned. Check the per-tile counts, archive availability, "
+            "and IRSA response before interpreting zero detections."
+            if not exposures_seen else None
+        ),
         "scientific_caveat": (
             "Candidates are unverified residual pairs, not confirmed uncatalogued asteroids. "
             "They require independent astrometric review, image inspection and MPC/NEOCP cross-match. "
