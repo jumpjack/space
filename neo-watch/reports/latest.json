@@ -1,40 +1,40 @@
 {
-  "generated_utc": "2026-12-30T23:49:17.103506+00:00",
+  "generated_utc": "2026-12-31T06:15:01.705045+00:00",
   "scanner_version": "0.1.0",
   "source": "NASA/IPAC IRSA public ZTF difference-image archive",
   "coverage": {
     "tiles_this_run": [
       {
-        "ra_deg": 0.0,
-        "dec_deg": 20.0
-      },
-      {
-        "ra_deg": 30.0,
-        "dec_deg": 20.0
-      },
-      {
-        "ra_deg": 60.0,
-        "dec_deg": 20.0
-      },
-      {
-        "ra_deg": 90.0,
-        "dec_deg": 20.0
-      },
-      {
         "ra_deg": 120.0,
-        "dec_deg": 20.0
+        "dec_deg": 40.0
       },
       {
         "ra_deg": 150.0,
-        "dec_deg": 20.0
+        "dec_deg": 40.0
       },
       {
         "ra_deg": 180.0,
-        "dec_deg": 20.0
+        "dec_deg": 40.0
       },
       {
         "ra_deg": 210.0,
-        "dec_deg": 20.0
+        "dec_deg": 40.0
+      },
+      {
+        "ra_deg": 240.0,
+        "dec_deg": 40.0
+      },
+      {
+        "ra_deg": 270.0,
+        "dec_deg": 40.0
+      },
+      {
+        "ra_deg": 300.0,
+        "dec_deg": 40.0
+      },
+      {
+        "ra_deg": 330.0,
+        "dec_deg": 40.0
       }
     ],
     "lookback_days": 1200,
@@ -51,14 +51,14 @@
   },
   "candidates": [],
   "errors": [
-    "tile 0.0,20.0: ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=90)",
-    "tile 30.0,20.0: ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=90)",
-    "tile 60.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
-    "tile 90.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
-    "tile 120.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
-    "tile 150.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
-    "tile 180.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
-    "tile 210.0,20.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']"
+    "tile 120.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 150.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 180.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 210.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 240.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 270.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 300.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']",
+    "tile 330.0,40.0: RuntimeError: IRSA response missing required columns ['paddedccdid', 'paddedfield']; received ['in_row_id', 'in_ra', 'in_dec', 'ra', 'dec', 'infobits', 'field', 'ccdid', 'qid', 'rcid', 'fid', 'filtercode', 'pid', 'nid', 'expid', 'itid', 'imgtype', 'imgtypecode', 'obsdate', 'obsjd', 'exptime', 'filefracday', 'seeing', 'airmass', 'moonillf', 'moonesb', 'maglimit', 'crpix1', 'crpix2', 'crval1', 'crval2', 'cd11', 'cd12', 'cd21', 'cd22', 'ra1', 'dec1', 'ra2', 'dec2', 'ra3', 'dec3', 'ra4', 'dec4', 'ipac_pub_date', 'ipac_gid']"
   ],
   "diagnostic": "No public image metadata returned. Check the per-tile counts, archive availability, and IRSA response before interpreting zero detections.",
   "scientific_caveat": "Candidates are unverified residual pairs, not confirmed uncatalogued asteroids. They require independent astrometric review, image inspection and MPC/NEOCP cross-match. This report is not an impact warning."
