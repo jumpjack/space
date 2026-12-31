@@ -1,40 +1,40 @@
 {
-  "generated_utc": "2026-12-31T14:34:42.350239+00:00",
+  "generated_utc": "2026-12-31T23:33:47.125114+00:00",
   "scanner_version": "0.1.0",
   "source": "NASA/IPAC IRSA public ZTF difference-image archive",
   "coverage": {
     "tiles_this_run": [
       {
-        "ra_deg": 0.0,
+        "ra_deg": 240.0,
         "dec_deg": 60.0
+      },
+      {
+        "ra_deg": 270.0,
+        "dec_deg": 60.0
+      },
+      {
+        "ra_deg": 300.0,
+        "dec_deg": 60.0
+      },
+      {
+        "ra_deg": 330.0,
+        "dec_deg": 60.0
+      },
+      {
+        "ra_deg": 0.0,
+        "dec_deg": 75.0
       },
       {
         "ra_deg": 30.0,
-        "dec_deg": 60.0
+        "dec_deg": 75.0
       },
       {
         "ra_deg": 60.0,
-        "dec_deg": 60.0
+        "dec_deg": 75.0
       },
       {
         "ra_deg": 90.0,
-        "dec_deg": 60.0
-      },
-      {
-        "ra_deg": 120.0,
-        "dec_deg": 60.0
-      },
-      {
-        "ra_deg": 150.0,
-        "dec_deg": 60.0
-      },
-      {
-        "ra_deg": 180.0,
-        "dec_deg": 60.0
-      },
-      {
-        "ra_deg": 210.0,
-        "dec_deg": 60.0
+        "dec_deg": 75.0
       }
     ],
     "lookback_days": 1200,
@@ -51,14 +51,14 @@
   },
   "candidates": [],
   "errors": [
-    "tile 0.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=0.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fd8955610>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 30.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=30.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6ca690>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 60.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=60.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6cb350>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 90.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=90.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6cbf90>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 120.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=120.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6cb310>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 150.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=150.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6ca5d0>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 180.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=180.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6c9b90>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
-    "tile 210.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=210.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.10743&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f7fcb6d9010>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))"
+    "tile 240.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=240.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cd5fba690>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 270.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=270.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88c2610>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 300.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=300.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88c32d0>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 330.0,60.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=330.000%2C60.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88c3f90>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 0.0,75.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=0.000%2C75.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88c8c90>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 30.0,75.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=30.000%2C75.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88c9990>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 60.0,75.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=60.000%2C75.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88ca790>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))",
+    "tile 90.0,75.0: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /ibe/search/ztf/products/sci?POS=90.000%2C75.000&SIZE=1.5&WHERE=obsjd+%3E+2460206.48180&CT=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='irsa.ipac.caltech.edu', port=443) at 0x7f5cc88cb610>, 'Connection to irsa.ipac.caltech.edu timed out. (connect timeout=15)'))"
   ],
   "diagnostic": "No public image metadata returned. Check the per-tile counts, archive availability, and IRSA response before interpreting zero detections.",
   "scientific_caveat": "Candidates are unverified residual pairs, not confirmed uncatalogued asteroids. They require independent astrometric review, image inspection and MPC/NEOCP cross-match. This report is not an impact warning."
